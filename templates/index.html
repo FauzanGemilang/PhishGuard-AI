@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#030806">
+
+    <meta name="description"
+          content="PhishGuard AI - Sistem deteksi URL phishing berbasis Machine Learning.">
+
+    <title>PhishGuard AI - Phishing Detection</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =================================
+         NAVBAR
+    ================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="#home" class="brand">
+
+                <span class="brand-icon">🛡</span>
+
+                <span>
+                    PhishGuard <strong>AI</strong>
+                </span>
+
+            </a>
+
+
+            <nav class="nav-menu">
+
+                <a href="#home">Beranda</a>
+
+                <a href="#how-it-works">Cara Kerja</a>
+
+                <a href="#history">Riwayat</a>
+
+                <a href="#about">Fitur</a>
+
+            </nav>
+
+
+            <a href="#scanner" class="nav-button">
+                Scan URL
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =================================
+             HERO
+        ================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-glow"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+
+                    <span class="live-dot"></span>
+
+                    AI-POWERED PHISHING PROTECTION
+
+                </div>
+
+
+                <h1>
+                    Lindungi Diri Anda dari
+                    <span>Serangan Phishing</span>
+                </h1>
+
+
+                <p class="hero-description">
+
+                    PhishGuard AI membantu mengidentifikasi URL
+                    berbahaya menggunakan teknologi Machine Learning
+                    untuk memberikan perlindungan digital yang lebih baik.
+
+                </p>
+
+
+                <!-- URL SCANNER -->
+
+                <div class="scanner-main" id="scanner">
+
+                    <form id="scanForm">
+
+                        <span class="input-icon">🔗</span>
+
+
+                        <input
+                            type="text"
+                            id="urlInput"
+                            name="url"
+                            placeholder="Masukkan URL website yang ingin diperiksa..."
+                            autocomplete="url"
+                            maxlength="2048"
+                            required
+                        >
+
+
+                        <button type="submit" id="scanButton">
+                            Scan URL →
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <p class="scanner-hint">
+                    🔒 Analisis URL tanpa mengunjungi website tujuan.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             LOADING
+        ================================== -->
+
+        <section id="loading" class="loading">
+
+            <div class="loader"></div>
+
+            <div>
+
+                <strong>
+                    AI sedang menganalisis URL...
+                </strong>
+
+                <p>
+                    Melakukan ekstraksi fitur dan klasifikasi.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ERROR
+        ================================== -->
+
+        <div
+            id="errorMessage"
+            class="error-message"
+            role="alert">
+        </div>
+
+
+        <!-- =================================
+             HASIL DETEKSI
+        ================================== -->
+
+        <section
+            id="resultSection"
+            class="result-section container"
+            aria-live="polite">
+
+            <div class="result-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        SCAN REPORT
+                    </span>
+
+                    <h2>Hasil Analisis URL</h2>
+
+                </div>
+
+
+                <span
+                    id="resultBadge"
+                    class="result-badge">
+                </span>
+
+            </div>
+
+
+            <div class="result-url">
+
+                <span>URL YANG DIPERIKSA</span>
+
+                <p id="resultUrl"></p>
+
+            </div>
+
+
+            <div class="result-grid">
+
+                <!-- PHISHING -->
+
+                <div class="probability-card phishing-card">
+
+                    <div class="probability-title">
+                        🔴 Phishing Probability
+                    </div>
+
+                    <strong id="phishingProbability">
+                        0%
+                    </strong>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="phishingBar"
+                            class="progress-fill phishing-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LEGITIMATE -->
+
+                <div class="probability-card legitimate-card">
+
+                    <div class="probability-title">
+                        🟢 Legitimate Probability
+                    </div>
+
+                    <strong id="legitimateProbability">
+                        0%
+                    </strong>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="legitimateBar"
+                            class="progress-fill legitimate-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="resultDescription"
+                class="result-description">
+            </div>
+
+
+            <p class="result-disclaimer">
+
+                Hasil merupakan prediksi model Machine Learning,
+                bukan jaminan bahwa website sepenuhnya aman.
+
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             STATISTIK MODEL
+        ================================== -->
+
+        <section
+            class="statistics-section container"
+            id="statistics">
+
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    AKURASI MODEL
+                </span>
+
+                <strong class="stat-number">
+                    99.65%
+                </strong>
+
+                <span class="stat-description">
+                    Accuracy test dataset
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    DATA TESTING
+                </span>
+
+                <strong class="stat-number">
+                    16.195
+                </strong>
+
+                <span class="stat-description">
+                    Total URL yang diuji
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    TRUE POSITIVE
+                </span>
+
+                <strong class="stat-number danger-text">
+                    10.488
+                </strong>
+
+                <span class="stat-description">
+                    Phishing terdeteksi
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    TRUE NEGATIVE
+                </span>
+
+                <strong class="stat-number success-text">
+                    5.651
+                </strong>
+
+                <span class="stat-description">
+                    Legitimate dikenali
+                </span>
+
+            </div>
+
+
+        </section>
+
+
+        <p class="statistics-note">
+
+            * Statistik berdasarkan evaluasi model pada test_v2.csv.
+
+        </p>
+
+
+        <!-- =================================
+             CARA KERJA
+        ================================== -->
+
+        <section
+            class="how-section container"
+            id="how-it-works">
+
+
+            <div class="section-heading">
+
+                <span class="section-eyebrow">
+                    PROCESS
+                </span>
+
+                <h2>Cara Kerja PhishGuard AI</h2>
+
+                <p>
+
+                    Tiga tahap sederhana untuk melakukan analisis
+                    URL menggunakan Machine Learning.
+
+                </p>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+
+                <article class="step-card">
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <div class="step-icon">
+                        🔗
+                    </div>
+
+                    <h3>1. Masukkan URL</h3>
+
+                    <p>
+
+                        Tempel alamat dari email, SMS,
+                        atau pesan.
+
+                    </p>
+
+                </article>
+
+
+                <article class="step-card">
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <div class="step-icon">
+                        🧠
+                    </div>
+
+                    <h3>2. Analisis ML</h3>
+
+                    <p>
+
+                        Model menganalisis fitur URL
+                        dan domain.
+
+                    </p>
+
+                </article>
+
+
+                <article class="step-card">
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <div class="step-icon">
+                        🛡️
+                    </div>
+
+                    <h3>3. Hasil Klasifikasi</h3>
+
+                    <p>
+
+                        Label phishing atau legitimate
+                        beserta skor.
+
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             RIWAYAT PEMINDAIAN
+        ================================== -->
+
+        <section
+            class="history-section container"
+            id="history">
+
+
+            <div class="history-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        SCAN ACTIVITY
+                    </span>
+
+                    <h2>Pemindaian Terbaru</h2>
+
+                    <p>
+                        Daftar URL yang diperiksa selama sesi ini.
+                    </p>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <button
+                        class="filter-button active"
+                        type="button"
+                        data-filter="all">
+
+                        Semua
+
+                    </button>
+
+
+                    <button
+                        class="filter-button"
+                        type="button"
+                        data-filter="PHISHING">
+
+                        Phishing
+
+                    </button>
+
+
+                    <button
+                        class="filter-button"
+                        type="button"
+                        data-filter="LEGITIMATE">
+
+                        Legitimate
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-card">
+
+                <div class="history-table-wrapper">
+
+                    <table class="history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>URL Website</th>
+
+                                <th>Hasil Deteksi</th>
+
+                                <th>Probabilitas Phishing</th>
+
+                                <th>Waktu</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="historyRows">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    id="historyEmpty"
+                    class="history-empty">
+
+                    <span>📋</span>
+
+                    <strong>Belum ada pemindaian</strong>
+
+                    <p>
+                        Hasil pemindaian akan muncul di sini.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             FEATURES
+        ================================== -->
+
+        <section
+            class="features-section container"
+            id="about">
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <div>
+
+                    <h3>Deteksi Berbasis AI</h3>
+
+                    <p>
+
+                        Menggunakan Random Forest untuk
+                        mengklasifikasikan karakteristik URL.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <div>
+
+                    <h3>Probability Analysis</h3>
+
+                    <p>
+
+                        Menampilkan probabilitas untuk setiap
+                        hasil klasifikasi model.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         MOBILE BOTTOM NAVIGATION
+    ================================== -->
+
+    <nav
+        class="mobile-bottom-nav"
+        aria-label="Navigasi mobile">
+
+
+        <a
+            href="#home"
+            class="mobile-nav-item active"
+            data-section="home">
+
+            <span class="mobile-nav-icon">◈</span>
+
+            <small>Protect</small>
+
+        </a>
+
+
+        <a
+            href="#how-it-works"
+            class="mobile-nav-item"
+            data-section="how-it-works">
+
+            <span class="mobile-nav-icon">▤</span>
+
+            <small>Cara Kerja</small>
+
+        </a>
+
+
+        <a
+            href="#history"
+            class="mobile-nav-item"
+            data-section="history">
+
+            <span class="mobile-nav-icon">◷</span>
+
+            <small>Riwayat</small>
+
+        </a>
+
+
+        <a
+            href="#statistics"
+            class="mobile-nav-item"
+            data-section="statistics">
+
+            <span class="mobile-nav-icon">▥</span>
+
+            <small>Statistik</small>
+
+        </a>
+
+
+    </nav>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="footer">
+
+        <a href="#home" class="brand">
+
+            <span class="brand-icon">🛡</span>
+
+            <span>
+                PhishGuard <strong>AI</strong>
+            </span>
+
+        </a>
+
+        <p>
+            AI-Based Phishing URL Detection System
+        </p>
+
+        <small>
+            © 2026 PhishGuard AI. Educational Project.
+        </small>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/js/main.js" defer></script>
+
+</body>
+</html>

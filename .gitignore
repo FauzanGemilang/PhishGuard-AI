@@ -1,0 +1,35 @@
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Dataset training
+dataset/raw/
+dataset/processed/
+dataset/splits/
+
+# Evaluation reports
+reports/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor
+.vscode/
+.DS_Store
